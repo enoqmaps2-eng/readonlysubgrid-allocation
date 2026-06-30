@@ -78,6 +78,18 @@ The control uses the host-provided **React 16** and **Fluent UI 8** platform lib
 
 The bound view's columns, order and widths drive what the grid shows. There are no extra control properties to set.
 
+### Allocation side panel (optional)
+
+When the **Allocation table logical name** and **Allocation-to-Project lookup
+field** properties are set, clicking a row opens the native Allocation form in a
+right-docked side pane instead of opening the row's record: it creates a new
+allocation pre-linked to the clicked project when none exists, or edits the
+existing one. Only the Allocation record is written; the Project row is never
+changed. After the allocation is saved, the grid's allocation columns refresh
+automatically. Leave these two properties blank to keep the plain read-only grid
+behavior. The side panel requires a model-driven app host (it does not render in
+the PCF test harness).
+
 ## Customization & commercial support
 
 JJ Read-only Subgrid is free and open source (MIT) - use it, ship it, learn from it. 💚
