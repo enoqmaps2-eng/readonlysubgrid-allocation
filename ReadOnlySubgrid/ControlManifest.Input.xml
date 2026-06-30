@@ -52,7 +52,7 @@
     <property
       name="paneTitle"
       display-name-key="Side pane title"
-      description-key="Title shown on the allocation side pane. Defaults to 'Allocation'."
+      description-key="Title shown on the allocation side pane. Defaults to Allocation."
       of-type="SingleLine.Text"
       usage="input"
       required="false" />
