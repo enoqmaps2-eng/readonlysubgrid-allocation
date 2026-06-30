@@ -86,7 +86,7 @@ describe("ReadOnlySubgridComponent", () => {
     it("shows the empty state when there are no records", () => {
         const dataset = makeDataset({ columns: COLUMNS, records: [] });
         renderGrid({ dataset });
-        expect(screen.getByText("Geen records")).toBeInTheDocument();
+        expect(screen.getByText("No records")).toBeInTheDocument();
     });
 
     it("shows the loading state before the first records arrive", () => {
@@ -96,7 +96,7 @@ describe("ReadOnlySubgridComponent", () => {
             loading: true,
         });
         renderGrid({ dataset });
-        expect(screen.getByText("Records laden")).toBeInTheDocument();
+        expect(screen.getByText("Loading records")).toBeInTheDocument();
     });
 
     it("opens the row record on row click", () => {

@@ -135,6 +135,23 @@
     text-decoration: underline;
 }
 
+/* Grid-body scrollbars. The body (.jj-readonly-subgrid-body) is the
+   horizontal/vertical scroll container. Some embedding hosts (and the
+   Windows "automatically hide scroll bars" setting) render overlay
+   scrollbars, which collapse the horizontal bar to a faint auto-hiding
+   sliver that users cannot grab - it looks present but feels unscrollable.
+
+   Setting the standard scrollbar-color (and scrollbar-width) forces a
+   solid, always-visible, classic (non-overlay) scrollbar in Chromium/Edge
+   (the Dataverse host) and Firefox, so the horizontal bar at the bottom of
+   the grid is a clear, draggable track. Note: once these standard
+   properties are set, Chromium ignores any ::-webkit-scrollbar pseudo
+   rules, so the standard properties are the single source of truth here. */
+.jj-readonly-subgrid-body {
+    scrollbar-width: auto;
+    scrollbar-color: #c8c6c4 #f3f2f1; /* thumb / track */
+}
+
 /* White background on input surfaces injected by Fluent helpers. */
 .jj-readonly-subgrid-row input,
 .jj-readonly-subgrid-row select,

@@ -90,7 +90,7 @@ export const EAGER_LOAD_TARGET = 100;
 export const PAGING_SCROLL_THRESHOLD = 80;
 
 /** Group header label used when the grouped column value is empty. */
-export const EMPTY_GROUP_LABEL = "(leeg)";
+export const EMPTY_GROUP_LABEL = "(empty)";
 
 // ---------------------------------------------------------------------------
 // Types

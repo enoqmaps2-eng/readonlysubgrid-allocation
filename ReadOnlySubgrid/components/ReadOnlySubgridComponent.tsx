@@ -645,7 +645,7 @@ export const ReadOnlySubgridComponent: React.FC<IReadOnlySubgridComponentProps> 
                     >
                         <Spinner
                             size={SpinnerSize.medium}
-                            label="Records laden"
+                            label="Loading records"
                         />
                     </Stack>
                 </div>
@@ -660,7 +660,7 @@ export const ReadOnlySubgridComponent: React.FC<IReadOnlySubgridComponentProps> 
                             variant="medium"
                             styles={{ root: { color: "#605e5c" } }}
                         >
-                            Geen records
+                            No records
                         </Text>
                     </Stack>
                 </div>
@@ -757,8 +757,8 @@ export const ReadOnlySubgridComponent: React.FC<IReadOnlySubgridComponentProps> 
                             Filter
                         </Text>
                         <TextField
-                            label="Bevat"
-                            placeholder="typ om te filteren"
+                            label="Contains"
+                            placeholder="Type to filter"
                             value={filters[filterCallout.column] || ""}
                             onChange={(_ev, v) => {
                                 const col = filterCallout.column;
@@ -775,7 +775,7 @@ export const ReadOnlySubgridComponent: React.FC<IReadOnlySubgridComponentProps> 
                             horizontalAlign="end"
                         >
                             <DefaultButton
-                                text="Wissen"
+                                text="Clear"
                                 onClick={() => {
                                     const col = filterCallout.column;
                                     setFilters((prev) => {
@@ -787,7 +787,7 @@ export const ReadOnlySubgridComponent: React.FC<IReadOnlySubgridComponentProps> 
                                 }}
                             />
                             <PrimaryButton
-                                text="Klaar"
+                                text="Done"
                                 onClick={() => setFilterCallout(null)}
                             />
                         </Stack>
@@ -802,8 +802,8 @@ export const ReadOnlySubgridComponent: React.FC<IReadOnlySubgridComponentProps> 
                     onDismiss={() => setWidthDialog(null)}
                     dialogContentProps={{
                         type: DialogType.normal,
-                        title: "Kolombreedte",
-                        subText: "Breedte in pixels",
+                        title: "Column width",
+                        subText: "Width in pixels",
                     }}
                 >
                     <TextField
@@ -822,7 +822,7 @@ export const ReadOnlySubgridComponent: React.FC<IReadOnlySubgridComponentProps> 
                     />
                     <DialogFooter>
                         <PrimaryButton
-                            text="Toepassen"
+                            text="Apply"
                             onClick={() => {
                                 const col = widthDialog.column;
                                 const value = Math.max(
@@ -837,7 +837,7 @@ export const ReadOnlySubgridComponent: React.FC<IReadOnlySubgridComponentProps> 
                             }}
                         />
                         <DefaultButton
-                            text="Annuleren"
+                            text="Cancel"
                             onClick={() => setWidthDialog(null)}
                         />
                     </DialogFooter>

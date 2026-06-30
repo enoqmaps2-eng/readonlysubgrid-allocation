@@ -319,7 +319,7 @@ describe("groupItems", () => {
         expect(res.groups).toEqual([]);
     });
 
-    it("keeps a genuine '(leeg)' value separate from truly empty cells", () => {
+    it("keeps a genuine '(empty)' value separate from truly empty cells", () => {
         // Runs are detected on the raw value, so an empty cell only ever
         // groups with other empties even if a real value equals the label.
         const data = [
@@ -329,7 +329,7 @@ describe("groupItems", () => {
         ];
         const res = groupItems(data, "city");
         expect(res.groups).toHaveLength(2);
-        // "" sorts before "(leeg)": empties (2) then the literal value (1);
+        // "" sorts before "(empty)": empties (2) then the literal value (1);
         // both are displayed under the same label.
         expect((res.groups || []).map((g) => [g.name, g.count])).toEqual([
             [EMPTY_GROUP_LABEL, 2],
