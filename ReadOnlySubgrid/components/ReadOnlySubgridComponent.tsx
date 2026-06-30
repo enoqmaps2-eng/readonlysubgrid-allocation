@@ -104,6 +104,7 @@ export interface IReadOnlySubgridComponentProps {
     width: number;
     height: number;
     onOpenRecord: (entityName: string, entityId: string) => void;
+    onAssignProject: (entityName: string, entityId: string) => void;
     onLoadMore: () => void;
     onSort: (columnName: string, descending: boolean) => void;
 }
@@ -111,7 +112,7 @@ export interface IReadOnlySubgridComponentProps {
 export const ReadOnlySubgridComponent: React.FC<IReadOnlySubgridComponentProps> = (
     props
 ) => {
-    const { dataset, width, height, onOpenRecord, onLoadMore, onSort } = props;
+    const { dataset, width, height, onOpenRecord, onAssignProject, onLoadMore, onSort } = props;
 
     // ---- State --------------------------------------------------------------
     //
@@ -464,14 +465,14 @@ export const ReadOnlySubgridComponent: React.FC<IReadOnlySubgridComponentProps> 
         }
         const item = rowProps.item as IGridItem;
         const handleClick = (): void => {
-            onOpenRecord(item._entityName, item._entityId);
+            onAssignProject(item._entityName, item._entityId);
         };
         const handleKeyDown = (
             ev: React.KeyboardEvent<HTMLDivElement>
         ): void => {
             if (ev.key === "Enter" || ev.key === " ") {
                 ev.preventDefault();
-                onOpenRecord(item._entityName, item._entityId);
+                onAssignProject(item._entityName, item._entityId);
             }
         };
         return (

@@ -28,6 +28,7 @@ const COLUMNS = [
 function renderGrid(
     overrides: Partial<{
         onOpenRecord: jest.Mock;
+        onAssignProject: jest.Mock;
         onLoadMore: jest.Mock;
         onSort: jest.Mock;
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -37,6 +38,7 @@ function renderGrid(
     }> = {}
 ) {
     const onOpenRecord = overrides.onOpenRecord || jest.fn();
+    const onAssignProject = overrides.onAssignProject || jest.fn();
     const onLoadMore = overrides.onLoadMore || jest.fn();
     const onSort = overrides.onSort || jest.fn();
     const dataset =
@@ -67,11 +69,12 @@ function renderGrid(
             width={overrides.width !== undefined ? overrides.width : 800}
             height={overrides.height !== undefined ? overrides.height : 400}
             onOpenRecord={onOpenRecord}
+            onAssignProject={onAssignProject}
             onLoadMore={onLoadMore}
             onSort={onSort}
         />
     );
-    return { ...utils, onOpenRecord, onLoadMore, onSort, dataset };
+    return { ...utils, onOpenRecord, onAssignProject, onLoadMore, onSort, dataset };
 }
 
 describe("ReadOnlySubgridComponent", () => {
@@ -99,26 +102,28 @@ describe("ReadOnlySubgridComponent", () => {
         expect(screen.getByText("Loading records")).toBeInTheDocument();
     });
 
-    it("opens the row record on row click", () => {
-        const { container, onOpenRecord } = renderGrid();
+    it("assigns (opens the allocation panel) on row click", () => {
+        const { container, onAssignProject, onOpenRecord } = renderGrid();
         const rows = container.querySelectorAll(".jj-readonly-subgrid-row");
         expect(rows.length).toBe(2);
         fireEvent.click(rows[0]);
-        expect(onOpenRecord).toHaveBeenCalledWith("account", "r1");
+        expect(onAssignProject).toHaveBeenCalledWith("account", "r1");
+        expect(onOpenRecord).not.toHaveBeenCalled();
     });
 
     it("opens the looked-up record on link click, not the row", () => {
-        const { container, onOpenRecord } = renderGrid();
+        const { container, onOpenRecord, onAssignProject } = renderGrid();
         const link = container.querySelector(
             ".jj-readonly-subgrid-link"
         ) as HTMLElement;
         expect(link).toBeTruthy();
         expect(link.textContent).toBe("Jane Doe");
         fireEvent.click(link);
-        // Lookup target (contact / c1), and exactly once: the row handler
-        // must not also fire because the link stops propagation.
+        // Lookup target (contact / c1), exactly once; the row's assign
+        // handler must not fire because the link stops propagation.
         expect(onOpenRecord).toHaveBeenCalledTimes(1);
         expect(onOpenRecord).toHaveBeenCalledWith("contact", "c1");
+        expect(onAssignProject).not.toHaveBeenCalled();
     });
 
     it("eagerly requests more pages when the host page is small", () => {
