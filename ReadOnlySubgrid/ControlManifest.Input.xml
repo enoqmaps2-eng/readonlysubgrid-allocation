@@ -35,6 +35,42 @@
       cds-data-set-options="displayCommandBar:false;displayViewSelector:false">
     </data-set>
 
+    <property
+      name="allocationEntityName"
+      display-name-key="Allocation table logical name"
+      description-key="Logical name of the Allocation table to create/edit (e.g. jj_allocation)."
+      of-type="SingleLine.Text"
+      usage="input"
+      required="true" />
+    <property
+      name="allocationProjectLookup"
+      display-name-key="Allocation-to-Project lookup field"
+      description-key="Logical name of the lookup on the Allocation that points to the Project (e.g. jj_projectid)."
+      of-type="SingleLine.Text"
+      usage="input"
+      required="true" />
+    <property
+      name="paneTitle"
+      display-name-key="Side pane title"
+      description-key="Title shown on the allocation side pane. Defaults to 'Allocation'."
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false" />
+    <property
+      name="paneWidth"
+      display-name-key="Side pane width (px)"
+      description-key="Width of the allocation side pane in pixels. Defaults to 420."
+      of-type="Whole.None"
+      usage="input"
+      required="false" />
+    <property
+      name="allocationFormId"
+      display-name-key="Allocation form id"
+      description-key="Optional specific Allocation form GUID to open; uses the default form when blank."
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false" />
+
     <resources>
       <code path="index.ts" order="1" />
       <platform-library name="React" version="16.8.6" />
@@ -45,6 +81,7 @@
 
     <feature-usage>
       <uses-feature name="Utility" required="true" />
+      <uses-feature name="WebAPI" required="true" />
     </feature-usage>
 
   </control>
